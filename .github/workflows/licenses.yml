@@ -1,0 +1,25 @@
+name: Licenses
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  issue_comment:
+    types: [created]
+
+jobs:
+  licenses:
+    uses: eclipse-biscuit/.github/.github/workflows/license-check.yml@d9626de1bcf0729bdc7c744fae64b550565c75c9
+    permissions:
+      contents: read
+      pull-requests: write
+    with:
+      dependencies-command: |
+        cargo tree --locked -e normal --prefix none --no-dedupe \
+          | sort -u \
+          | grep -v '^[[:space:]]*$' \
+          | grep -v biscuit \
+          | sed -E 's|([^ ]+) v([^ ]+).*|crate/cratesio/-/\1/\2|'
+    secrets:
+      gitlab-api-token: ${{ secrets.BISCUIT_GITLAB_API_TOKEN }}
