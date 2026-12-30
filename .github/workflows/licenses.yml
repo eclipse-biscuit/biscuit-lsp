@@ -10,7 +10,7 @@ on:
 
 jobs:
   licenses:
-    uses: eclipse-biscuit/.github/.github/workflows/license-check.yml@d9626de1bcf0729bdc7c744fae64b550565c75c9
+    uses: eclipse-biscuit/.github/.github/workflows/license-check.yml@7a7fbacfa3c0b6770039abe27947deeb864a0ba8
     permissions:
       contents: read
       pull-requests: write
